@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donner accès aux plateformes | Connexion Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6F44;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --border: #e5e7eb;
+            --bg-white: #ffffff;
+            --bg-light: #f9fafb;
+            --sidebar-width: 280px;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Red Hat Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-white);
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .header-content {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 32px;
+            cursor: pointer;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--bg-white);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 24px 0;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+            padding: 0 24px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .sidebar-section a {
+            display: block;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-section a:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .sidebar-section a.active {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: 60px;
+            padding: 48px;
+            max-width: 1200px;
+        }
+
+        .hero {
+            margin-bottom: 64px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .hero-intro {
+            font-size: 18px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .section {
+            margin-bottom: 64px;
+        }
+
+        .section h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+
+        .section h2::before {
+            content: "";
+            display: block;
+            height: 3px;
+            width: 40px;
+            background: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section p {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .step-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .step-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            margin-top: 8px;
+        }
+
+        .step-card p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .platform-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .platform-card {
+            background: var(--bg-white);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-decoration: none;
+            color: var(--text-dark);
+            display: block;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .platform-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 111, 68, 0.15);
+        }
+
+        .platform-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .platform-badge.essential {
+            background: var(--success);
+        }
+
+        .platform-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .platform-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .platform-subtitle {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .platform-time {
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .platform-time::before {
+            content: "⏱ ";
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .info-box p {
+            color: #1e3a8a;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        @media (max-width: 968px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 32px 24px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <a href="https://www.connexion.agency">
+                <img src="https://cdn.prod.website-files.com/65ae65ecca4e4a4adef1aee3/65b0df9f5d1a48463f8fe4f2_Groupe%20Connexion..png" alt="Connexion" class="logo">
+            </a>
+            <nav class="header-nav">
+                <a href="https://www.connexion.agency">Site principal</a>
+                <a href="/">Documentation</a>
+            </nav>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <h3>Introduction</h3>
+            <a href="/">Introduction à Connexion</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Pour commencer</h3>
+            <a href="/getting-started/onboarding.html" class="active">Donner accès aux plateformes</a>
+            <a href="/getting-started/first-campaign.html">Votre première campagne</a>
+            <a href="/getting-started/faq.html">FAQ</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Nos divisions</h3>
+            <a href="/divisions/impact.html">Impact — Studio créatif</a>
+            <a href="/divisions/followerz.html">Followerz — Performance</a>
+            <a href="/divisions/capsule.html">Capsule — Tech & data</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Spécialisations</h3>
+            <a href="/sectors/ecommerce.html">E-commerce & D2C</a>
+            <a href="/sectors/btp.html">BTP & lead generation</a>
+            <a href="/sectors/immobilier.html">Promotion immobilière</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero">
+            <h1>Bienvenue chez Connexion</h1>
+            <p class="hero-intro">
+                Connexion est votre agence partenaire pour la gestion de vos campagnes marketing digitales. Pour vous offrir le meilleur service possible, nous avons besoin d'accéder à vos différentes plateformes publicitaires et analytiques.
+            </p>
+            <p class="hero-intro">
+                Cette documentation vous guide pas-à-pas pour donner les accès nécessaires de manière sécurisée, sans jamais partager vos mots de passe. Toutes les méthodes présentées suivent les recommandations officielles des plateformes et garantissent que vous gardez le contrôle total de vos comptes.
+            </p>
+            <p class="hero-intro">
+                Chaque guide est estimé entre 3 et 6 minutes et comprend des captures d'écran détaillées. En cas de difficulté, notre équipe support est disponible pour vous accompagner.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Le processus en 3 étapes</h2>
+            <p>Un parcours simple et sécurisé pour configurer tous vos accès</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Choisissez votre plateforme</h3>
+                    <p>Sélectionnez la plateforme à laquelle vous souhaitez donner accès parmi nos guides dédiés</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Suivez le guide pas-à-pas</h3>
+                    <p>Chaque étape est illustrée avec des captures d'écran et des explications claires pour vous guider</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Confirmez l'accès</h3>
+                    <p>Une fois configuré, prévenez votre contact Connexion qui vérifiera que tout fonctionne correctement</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Parcours recommandé pour nouveaux clients</h2>
+            <p>Commencez par ces 3 guides essentiels pour mettre en place votre configuration de base en moins de 15 minutes.</p>
+            
+            <div class="platform-cards">
+                <a href="/platforms/meta-ads.html" class="platform-card">
+                    <span class="platform-badge essential">Essentiel</span>
+                    <div class="platform-icon">📱</div>
+                    <h3>Meta ads</h3>
+                    <p class="platform-subtitle">Configuration Facebook & Instagram</p>
+                    <p class="platform-time">5 min</p>
+                </a>
+
+                <a href="/platforms/google-ads.html" class="platform-card">
+                    <span class="platform-badge essential">Essentiel</span>
+                    <div class="platform-icon">🔍</div>
+                    <h3>Google ads</h3>
+                    <p class="platform-subtitle">Accès campagnes Google</p>
+                    <p class="platform-time">3 min</p>
+                </a>
+
+                <a href="/platforms/analytics.html" class="platform-card">
+                    <span class="platform-badge essential">Essentiel</span>
+                    <div class="platform-icon">📊</div>
+                    <h3>Analytics</h3>
+                    <p class="platform-subtitle">Tracking et conversions GA4</p>
+                    <p class="platform-time">3 min</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Toutes les plateformes disponibles</h2>
+            <p>Guides détaillés pour chaque plateforme que nous gérons</p>
+            
+            <div class="platform-cards">
+                <a href="/platforms/tiktok-ads.html" class="platform-card">
+                    <div class="platform-icon">🎵</div>
+                    <h3>TikTok ads</h3>
+                    <p class="platform-subtitle">Campagnes publicitaires TikTok</p>
+                    <p class="platform-time">4 min</p>
+                </a>
+
+                <a href="/platforms/linkedin-ads.html" class="platform-card">
+                    <div class="platform-icon">💼</div>
+                    <h3>LinkedIn ads</h3>
+                    <p class="platform-subtitle">Publicités B2B LinkedIn</p>
+                    <p class="platform-time">4 min</p>
+                </a>
+
+                <a href="/platforms/google-tag-manager.html" class="platform-card">
+                    <div class="platform-icon">🏷️</div>
+                    <h3>Google tag manager</h3>
+                    <p class="platform-subtitle">Gestion des balises de tracking</p>
+                    <p class="platform-time">3 min</p>
+                </a>
+
+                <a href="/platforms/shopify.html" class="platform-card">
+                    <div class="platform-icon">🛒</div>
+                    <h3>Shopify</h3>
+                    <p class="platform-subtitle">Accès boutique e-commerce</p>
+                    <p class="platform-time">2 min</p>
+                </a>
+
+                <a href="/platforms/klaviyo.html" class="platform-card">
+                    <div class="platform-icon">📧</div>
+                    <h3>Klaviyo</h3>
+                    <p class="platform-subtitle">Email marketing automation</p>
+                    <p class="platform-time">3 min</p>
+                </a>
+
+                <a href="/platforms/search-console.html" class="platform-card">
+                    <div class="platform-icon">🔎</div>
+                    <h3>Google search console</h3>
+                    <p class="platform-subtitle">Performance SEO et indexation</p>
+                    <p class="platform-time">3 min</p>
+                </a>
+            </div>
+        </section>
+
+        <div class="info-box">
+            <p><strong>Besoin d'aide ?</strong> Notre équipe support est disponible par email à <a href="mailto:hello@connexion.agency" style="color: #3b82f6; text-decoration: underline;">hello@connexion.agency</a> pour vous accompagner dans la configuration de vos accès.</p>
+        </div>
+    </main>
+
+</body>
+</html>

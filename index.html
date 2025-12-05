@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction | Connexion Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6F44;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --border: #e5e7eb;
+            --bg-white: #ffffff;
+            --bg-light: #f9fafb;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Red Hat Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-white);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .header-content {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 32px;
+            cursor: pointer;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--bg-white);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 24px 0;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+            padding: 0 24px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .sidebar-section a {
+            display: block;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-section a:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .sidebar-section a.active {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: 60px;
+            padding: 48px;
+            max-width: 1200px;
+        }
+
+        /* Hero */
+        .hero {
+            margin-bottom: 64px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .hero .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .hero .cta-button:hover {
+            background: #E85A30;
+            transform: translateY(-1px);
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 64px;
+        }
+
+        .section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: var(--text-dark);
+        }
+
+        .section h2::before {
+            content: "";
+            display: block;
+            height: 3px;
+            width: 40px;
+            background: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .feature-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: var(--text-dark);
+            display: block;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.1);
+        }
+
+        .feature-card .icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Use Cases */
+        .use-cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .use-case {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .use-case .icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .use-case h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Comparison Table */
+        .comparison {
+            overflow-x: auto;
+            margin-bottom: 48px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-light);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            font-size: 15px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .faq-item p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .faq-link {
+            display: inline-block;
+            margin-top: 24px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .faq-link:hover {
+            text-decoration: underline;
+        }
+
+        /* CTA Box */
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary), #E85A30);
+            color: white;
+            padding: 48px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 64px;
+        }
+
+        .cta-box h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cta-box .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .cta-box .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 32px 24px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <a href="https://www.connexion.agency">
+                <img src="https://cdn.prod.website-files.com/65ae65ecca4e4a4adef1aee3/65b0df9f5d1a48463f8fe4f2_Groupe%20Connexion..png" alt="Connexion" class="logo">
+            </a>
+            <nav class="header-nav">
+                <a href="https://www.connexion.agency">Site Principal</a>
+                <a href="/" class="active">Documentation</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <h3>Introduction</h3>
+            <a href="/" class="active">Introduction à Connexion</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Pour Commencer</h3>
+            <a href="/getting-started/onboarding.html">Processus d'Onboarding</a>
+            <a href="/getting-started/first-campaign.html">Votre Première Campagne</a>
+            <a href="/getting-started/faq.html">FAQ</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Nos Divisions</h3>
+            <a href="/divisions/impact.html">Impact — Studio Créatif</a>
+            <a href="/divisions/followerz.html">Followerz — Performance</a>
+            <a href="/divisions/capsule.html">Capsule — Tech & Data</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Spécialisations</h3>
+            <a href="/sectors/ecommerce.html">E-commerce & D2C</a>
+            <a href="/sectors/btp.html">BTP & Lead Generation</a>
+            <a href="/sectors/immobilier.html">Promotion Immobilière</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Nos Méthodes</h3>
+            <a href="/methods/creative-production.html">Production Créative</a>
+            <a href="/methods/performance-optimization.html">Optimisation Performance</a>
+            <a href="/methods/server-side-tracking.html">Server-Side Tracking</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Technique</h3>
+            <a href="/technical/platforms.html">Plateformes Supportées</a>
+            <a href="/technical/analytics.html">Intégration Analytics</a>
+            <a href="/technical/privacy.html">Confidentialité & Sécurité</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Introduction à Connexion</h1>
+            <p>L'agence performance commerce qui combine créatif, performance et data sous un même toit.</p>
+            <p>Spécialisée e-commerce, BTP et promotion immobilière.</p>
+            <a href="https://www.connexion.agency/get-started" class="cta-button">Prendre Rendez-vous →</a>
+        </section>
+
+        <!-- Key Features -->
+        <section class="section">
+            <h2>Nos différenciateurs clés</h2>
+            <div class="features-grid">
+                <a href="/divisions/impact.html" class="feature-card">
+                    <div class="icon">🎨</div>
+                    <h3>Impact — studio créatif</h3>
+                    <p>15-30+ créatifs par mois. Production vidéo UGC, photographie produit, motion design. Volume industriel pour tester massivement.</p>
+                </a>
+
+                <a href="/divisions/followerz.html" class="feature-card">
+                    <div class="icon">📊</div>
+                    <h3>Followerz — performance</h3>
+                    <p>Gestion campagnes Meta, TikTok, Google ads. Optimisation quotidienne. Résultats visibles en 60-90 jours, ROAS moyen +40% à 6 mois.</p>
+                </a>
+
+                <a href="/divisions/capsule.html" class="feature-card">
+                    <div class="icon">⚙️</div>
+                    <h3>Capsule — tech & data</h3>
+                    <p>Server-side tracking (CAPI), attribution modeling, dashboards temps réel. Expertise data rare sur le marché.</p>
+                </a>
+
+                <a href="/methods/creative-production.html" class="feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>Onboarding express</h3>
+                    <p>7-10 jours du kickoff au lancement (vs 4-6 semaines ailleurs). Playbooks standardisés, process optimisé.</p>
+                </a>
+
+                <a href="/sectors/ecommerce.html" class="feature-card">
+                    <div class="icon">🎯</div>
+                    <h3>Spécialisation sectorielle</h3>
+                    <p>Focus exclusif sur 3 secteurs : e-commerce/D2C, BTP/lead gen, promotion immobilière. Expertise profonde vs généralistes.</p>
+                </a>
+
+                <a href="/getting-started/faq.html" class="feature-card">
+                    <div class="icon">🤝</div>
+                    <h3>30-40 clients maximum</h3>
+                    <p>Qualité > quantité. Approche boutique qui garantit l'excellence du service et disponibilité de l'équipe.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Use Cases -->
+        <section class="section">
+            <h2>Cas d'usage populaires</h2>
+            <div class="use-cases">
+                <div class="use-case">
+                    <div class="icon">🛒</div>
+                    <h4>E-commerce scaling</h4>
+                </div>
+                <div class="use-case">
+                    <div class="icon">🏗️</div>
+                    <h4>Lead generation BTP</h4>
+                </div>
+                <div class="use-case">
+                    <div class="icon">🏢</div>
+                    <h4>Promotion immobilière</h4>
+                </div>
+                <div class="use-case">
+                    <div class="icon">📈</div>
+                    <h4>D2C performance marketing</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison -->
+        <section class="section">
+            <h2>Connexion vs agences classiques</h2>
+            <p style="margin-bottom: 24px; color: var(--text-light);">Les agences traditionnelles proposent une approche généraliste avec des cycles longs et une production créative limitée. Connexion combine spécialisation sectorielle profonde, volume créatif industriel et expertise data pour accélérer vos résultats.</p>
+            
+            <div class="comparison">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critère</th>
+                            <th>Agences Classiques</th>
+                            <th>Connexion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Positionnement</strong></td>
+                            <td>Généralistes, tous secteurs</td>
+                            <td>Spécialistes E-commerce, BTP, Immo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Production Créative</strong></td>
+                            <td>8-15 créatifs/mois</td>
+                            <td>15-30+ créatifs/mois (volume industriel)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Délai Onboarding</strong></td>
+                            <td>4-6 semaines</td>
+                            <td>7-10 jours</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tracking & Data</strong></td>
+                            <td>Setup basique GA4 + pixels</td>
+                            <td>Server-side tracking + attribution modeling</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nombre Clients</strong></td>
+                            <td>100-500+ clients</td>
+                            <td>30-40 clients max (approche boutique)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reporting</strong></td>
+                            <td>Reporting mensuel manuel</td>
+                            <td>Dashboard temps réel automatisé</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section">
+            <h2>Questions Fréquentes</h2>
+            
+            <div class="faq-item">
+                <h4>Quel budget minimum pour travailler avec Connexion ?</h4>
+                <p>Notre package entry-level démarre à 2 000€/mois pour l'E-commerce (1 canal), avec des packages plus complets de 4 000€ à 12 000€/mois selon vos besoins.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Travaillez-vous avec tous les secteurs ?</h4>
+                <p>Non. Nous sommes spécialisés exclusivement en E-commerce/D2C, BTP/Lead Generation, et Promotion Immobilière. Cette focalisation nous permet d'avoir une expertise profonde et des playbooks éprouvés.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Combien de temps avant de voir des résultats ?</h4>
+                <p>Premiers résultats visibles à 60-90 jours. Nos clients E-commerce constatent en moyenne +40% ROAS à 6 mois. Pour le BTP, objectif -30% CPL et +50% volume leads en 90 jours.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Proposez-vous le server-side tracking ?</h4>
+                <p>Oui. Notre division Capsule maîtrise le server-side tracking (CAPI Meta, GTM Server-Side). Setup initial 3 000€ + maintenance 250-600€/mois selon votre volume.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Quelle est la durée d'engagement minimum ?</h4>
+                <p>Engagement minimum de 6 mois recommandé pour voir des résultats significatifs. Certains packages E-commerce acceptent 3 mois minimum.</p>
+            </div>
+
+            <a href="/getting-started/faq.html" class="faq-link">Voir Toutes les FAQ →</a>
+        </section>
+
+        <!-- CTA Box -->
+        <div class="cta-box">
+            <div class="icon" style="font-size: 48px; margin-bottom: 16px;">🚀</div>
+            <h3>Prêt à accélérer votre croissance ?</h3>
+            <a href="https://www.connexion.agency/get-started" class="cta-button">Prendre Rendez-vous →</a>
+        </div>
+    </main>
+
+</body>
+</html>

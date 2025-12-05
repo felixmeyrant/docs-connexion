@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google ads : donner accès à Connexion | Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6F44;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --border: #e5e7eb;
+            --bg-white: #ffffff;
+            --bg-light: #f9fafb;
+            --sidebar-width: 280px;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Red Hat Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-white);
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .header-content {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 32px;
+            cursor: pointer;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--bg-white);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 24px 0;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+            padding: 0 24px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .sidebar-section a {
+            display: block;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-section a:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .sidebar-section a.active {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: 60px;
+            padding: 48px;
+            max-width: 900px;
+        }
+
+        .hero {
+            margin-bottom: 48px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section h2 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            margin-top: 32px;
+            color: var(--text-dark);
+        }
+
+        .section p {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .section ul, .section ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .section li {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .callout {
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+            border-left: 4px solid;
+        }
+
+        .callout p {
+            margin: 0;
+        }
+
+        .callout-info {
+            background: #eff6ff;
+            border-color: var(--info);
+        }
+
+        .callout-info p {
+            color: #1e3a8a;
+        }
+
+        .callout-warning {
+            background: #fffbeb;
+            border-color: var(--warning);
+        }
+
+        .callout-warning p {
+            color: #92400e;
+        }
+
+        .callout-success {
+            background: #f0fdf4;
+            border-color: var(--success);
+        }
+
+        .callout-success p {
+            color: #14532d;
+        }
+
+        .callout-danger {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        .callout-danger p {
+            color: #7f1d1d;
+        }
+
+        .callout-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .step-container {
+            margin: 32px 0;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .permissions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .permissions-table th, .permissions-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .permissions-table th {
+            background: var(--bg-light);
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .permissions-table td {
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        .permissions-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .checklist {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 24px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .checklist-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .checklist-item::before {
+            content: "✅";
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .faq-item {
+            margin-bottom: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .faq-answer {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .best-practices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 24px 0;
+        }
+
+        .practice-box {
+            padding: 24px;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+
+        .practice-box h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            margin-top: 0;
+        }
+
+        .practice-box ul {
+            margin: 0;
+        }
+
+        .practice-box li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .do-box {
+            background: #f0fdf4;
+            border-color: var(--success);
+        }
+
+        .do-box h3 {
+            color: var(--success);
+        }
+
+        .do-box li {
+            color: #14532d;
+        }
+
+        .dont-box {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        .dont-box h3 {
+            color: var(--danger);
+        }
+
+        .dont-box li {
+            color: #7f1d1d;
+        }
+
+        .next-steps {
+            background: linear-gradient(135deg, var(--primary), #E85A30);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 48px;
+        }
+
+        .next-steps h2 {
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .next-steps ol {
+            margin-left: 20px;
+        }
+
+        .next-steps li {
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .contact-box {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .contact-box h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .contact-box a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-box a:hover {
+            text-decoration: underline;
+        }
+
+        .info-highlight {
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 24px 0;
+        }
+
+        .info-highlight h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .info-highlight p {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        @media (max-width: 968px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 32px 24px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .best-practices {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <a href="https://www.connexion.agency">
+                <img src="https://cdn.prod.website-files.com/65ae65ecca4e4a4adef1aee3/65b0df9f5d1a48463f8fe4f2_Groupe%20Connexion..png" alt="Connexion" class="logo">
+            </a>
+            <nav class="header-nav">
+                <a href="https://www.connexion.agency">Site principal</a>
+                <a href="/">Documentation</a>
+            </nav>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <h3>Introduction</h3>
+            <a href="/">Introduction à Connexion</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Pour commencer</h3>
+            <a href="/getting-started/onboarding.html">Donner accès aux plateformes</a>
+            <a href="/getting-started/first-campaign.html">Votre première campagne</a>
+            <a href="/getting-started/faq.html">FAQ</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Accès plateformes</h3>
+            <a href="/platforms/meta-ads.html">Meta ads</a>
+            <a href="/platforms/google-ads.html" class="active">Google ads</a>
+            <a href="/platforms/analytics.html">Analytics</a>
+            <a href="/platforms/tiktok-ads.html">TikTok ads</a>
+            <a href="/platforms/linkedin-ads.html">LinkedIn ads</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero">
+            <h1>Google ads : donner accès à Connexion</h1>
+            <p class="hero-subtitle">Liaison simple et sécurisée de votre compte Google ads en 3 minutes</p>
+            <div class="hero-meta">
+                <span>⏱ 3 minutes</span>
+                <span>🔍 Google ads</span>
+                <span>✅ Sécurisé</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Ce que vous allez faire</h2>
+            <p>Vous allez lier votre compte Google ads au manager account de Connexion. Cette méthode est la plus simple et la plus sécurisée pour nous donner accès à vos campagnes PPC.</p>
+            
+            <div class="callout callout-info">
+                <p class="callout-title">Important</p>
+                <p>Vous gardez la propriété complète de votre compte Google ads. Connexion sera ajouté comme gestionnaire avec les permissions que vous définissez. Vous pouvez supprimer cet accès à tout moment.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Prérequis</h2>
+            <ul>
+                <li>Avoir un compte Google ads actif</li>
+                <li>Être administrateur du compte</li>
+                <li>Notre customer ID : <code class="code-block">123-456-7890</code></li>
+            </ul>
+        </section>
+
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Accéder aux paramètres d'accès</h2>
+            </div>
+            
+            <ol>
+                <li>Connectez-vous à votre compte Google ads</li>
+                <li>Cliquez sur l'icône <strong>Outils et paramètres</strong> en haut à droite</li>
+                <li>Dans la section <strong>Configuration</strong>, sélectionnez <strong>Accès et sécurité</strong></li>
+            </ol>
+        </div>
+
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Ajouter un gestionnaire de compte</h2>
+            </div>
+            
+            <ol>
+                <li>Cherchez la section <strong>Gestionnaires</strong></li>
+                <li>Cliquez sur le bouton <strong>+</strong> (plus) bleu</li>
+                <li>Entrez notre customer ID : <code class="code-block">123-456-7890</code></li>
+                <li>Vérifiez que "Connexion" apparaît comme nom du compte gestionnaire</li>
+                <li>Cliquez sur <strong>Envoyer une demande</strong></li>
+            </ol>
+
+            <div class="callout callout-success">
+                <p class="callout-title">Astuce</p>
+                <p>La liaison est bidirectionnelle : vous envoyez une invitation, puis Connexion doit l'accepter. Vous recevrez une confirmation par email une fois que nous aurons accepté.</p>
+            </div>
+        </div>
+
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Définir le niveau d'accès</h2>
+            </div>
+            
+            <p>Lors de l'envoi de la demande, vous devrez choisir le niveau d'accès. Voici les options disponibles :</p>
+
+            <table class="permissions-table">
+                <thead>
+                    <tr>
+                        <th>Niveau</th>
+                        <th>Ce que cela permet</th>
+                        <th>Recommandé ?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lecture seule</td>
+                        <td>Consultation uniquement, aucune modification</td>
+                        <td>Insuffisant</td>
+                    </tr>
+                    <tr>
+                        <td>Standard</td>
+                        <td>Gérer les campagnes, créer/modifier annonces et budgets</td>
+                        <td>✅ Recommandé</td>
+                    </tr>
+                    <tr>
+                        <td>Admin</td>
+                        <td>Toutes les permissions + gestion des utilisateurs</td>
+                        <td>Optionnel</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout callout-info">
+                <p class="callout-title">Notre recommandation</p>
+                <p>Le niveau standard suffit amplement pour gérer efficacement vos campagnes. Il nous permet de créer, optimiser et analyser vos publicités sans avoir accès à des paramètres critiques comme la facturation.</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>Trouver votre customer ID</h2>
+            <p>Si nous vous demandons votre customer ID (identifiant de 10 chiffres de votre compte) :</p>
+            
+            <div class="info-highlight">
+                <h4>Comment trouver votre customer ID</h4>
+                <ol>
+                    <li>Connectez-vous à Google ads</li>
+                    <li>En haut de l'écran, regardez à côté du nom de votre compte</li>
+                    <li>Vous verrez un numéro au format <code>123-456-7890</code></li>
+                    <li>C'est votre customer ID unique</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Vérifier que tout fonctionne</h2>
+            <p>Checklist de validation :</p>
+            
+            <div class="checklist">
+                <div class="checklist-item">"Connexion" apparaît dans la liste des gestionnaires</div>
+                <div class="checklist-item">Le statut est "Lié" (ou "En attente" si nous n'avons pas encore accepté)</div>
+                <div class="checklist-item">Le niveau d'accès est correct</div>
+                <div class="checklist-item">Vous avez reçu un email de confirmation de Google</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>FAQ & dépannage</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">Quelle est la différence entre manager account et utilisateur classique ?</div>
+                <div class="faq-answer">
+                    Un manager account (MCC) est un compte Google ads spécial qui permet de gérer plusieurs comptes Google ads depuis une seule interface. C'est la méthode recommandée par Google pour les agences. Un utilisateur classique est une personne individuelle ajoutée directement à votre compte. Le MCC offre plus de flexibilité et une meilleure séparation des accès.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Connexion aura-t-il accès à ma facturation ?</div>
+                <div class="faq-answer">
+                    Non. L'accès standard via manager account ne permet pas de consulter vos informations de paiement, historique de facturation ou paramètres de facturation. Seuls les administrateurs de votre compte ont accès à ces informations sensibles.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Comment supprimer l'accès de Connexion ?</div>
+                <div class="faq-answer">
+                    Retournez dans Outils et paramètres > Accès et sécurité > Gestionnaires. Trouvez Connexion dans la liste, cliquez sur les trois points à droite puis sélectionnez "Supprimer la liaison". L'accès sera révoqué immédiatement et nous en serons notifiés.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">La demande de liaison a expiré, que faire ?</div>
+                <div class="faq-answer">
+                    Les demandes de liaison expirent après 30 jours si elles ne sont pas acceptées. Contactez-nous pour que nous renvoyions une invitation, ou recommencez la procédure en suivant ce guide. Assurez-vous de nous prévenir une fois la demande envoyée pour que nous l'acceptions rapidement.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Puis-je lier plusieurs comptes Google ads ?</div>
+                <div class="faq-answer">
+                    Oui, si vous avez plusieurs comptes Google ads (par exemple un par marque ou par région), vous pouvez tous les lier à notre manager account. Répétez simplement la procédure pour chaque compte que vous souhaitez nous donner en gestion.
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Bonnes pratiques de sécurité</h2>
+            
+            <div class="best-practices">
+                <div class="practice-box do-box">
+                    <h3>✅ À faire</h3>
+                    <ul>
+                        <li>Utiliser la méthode manager account (MCC)</li>
+                        <li>Activer la validation en deux étapes sur votre compte Google</li>
+                        <li>Vérifier régulièrement les gestionnaires liés</li>
+                        <li>Donner l'accès standard plutôt qu'admin si suffisant</li>
+                    </ul>
+                </div>
+
+                <div class="practice-box dont-box">
+                    <h3>❌ À ne jamais faire</h3>
+                    <ul>
+                        <li>Partager votre mot de passe Google</li>
+                        <li>Créer un nouvel utilisateur avec votre email personnel pour l'agence</li>
+                        <li>Ignorer les emails de notification d'accès de Google</li>
+                        <li>Lier votre compte à un MCC inconnu</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="next-steps">
+            <h2>Prochaines étapes</h2>
+            <p>Une fois la liaison acceptée :</p>
+            <ol>
+                <li>Nous effectuerons un audit de vos campagnes existantes</li>
+                <li>Nous identifierons les opportunités d'optimisation</li>
+                <li>Nous préparerons votre nouvelle stratégie PPC</li>
+                <li>Lancement des campagnes optimisées</li>
+            </ol>
+        </div>
+
+        <div class="contact-box">
+            <h3>Besoin d'aide ?</h3>
+            <p>Email : <a href="mailto:hello@connexion.agency">hello@connexion.agency</a></p>
+        </div>
+    </main>
+
+</body>
+</html>

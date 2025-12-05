@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta business manager : donner accès à Connexion | Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6F44;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --border: #e5e7eb;
+            --bg-white: #ffffff;
+            --bg-light: #f9fafb;
+            --sidebar-width: 280px;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Red Hat Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-white);
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .header-content {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 32px;
+            cursor: pointer;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--bg-white);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 24px 0;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+            padding: 0 24px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .sidebar-section a {
+            display: block;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-section a:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .sidebar-section a.active {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: 60px;
+            padding: 48px;
+            max-width: 900px;
+        }
+
+        .hero {
+            margin-bottom: 48px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .hero-meta span::before {
+            margin-right: 6px;
+        }
+
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section h2 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            margin-top: 32px;
+            color: var(--text-dark);
+        }
+
+        .section p {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .section ul, .section ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .section li {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .callout {
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+            border-left: 4px solid;
+        }
+
+        .callout p {
+            margin: 0;
+        }
+
+        .callout-info {
+            background: #eff6ff;
+            border-color: var(--info);
+        }
+
+        .callout-info p {
+            color: #1e3a8a;
+        }
+
+        .callout-warning {
+            background: #fffbeb;
+            border-color: var(--warning);
+        }
+
+        .callout-warning p {
+            color: #92400e;
+        }
+
+        .callout-success {
+            background: #f0fdf4;
+            border-color: var(--success);
+        }
+
+        .callout-success p {
+            color: #14532d;
+        }
+
+        .callout-danger {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        .callout-danger p {
+            color: #7f1d1d;
+        }
+
+        .callout-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .step-container {
+            margin: 32px 0;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .permissions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .permissions-table th, .permissions-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .permissions-table th {
+            background: var(--bg-light);
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .permissions-table td {
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        .permissions-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .checklist {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 24px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .checklist-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .checklist-item::before {
+            content: "✅";
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .faq-item {
+            margin-bottom: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .faq-answer {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .best-practices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 24px 0;
+        }
+
+        .practice-box {
+            padding: 24px;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+
+        .practice-box h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            margin-top: 0;
+        }
+
+        .practice-box ul {
+            margin: 0;
+        }
+
+        .practice-box li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .do-box {
+            background: #f0fdf4;
+            border-color: var(--success);
+        }
+
+        .do-box h3 {
+            color: var(--success);
+        }
+
+        .do-box li {
+            color: #14532d;
+        }
+
+        .dont-box {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        .dont-box h3 {
+            color: var(--danger);
+        }
+
+        .dont-box li {
+            color: #7f1d1d;
+        }
+
+        .next-steps {
+            background: linear-gradient(135deg, var(--primary), #E85A30);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 48px;
+        }
+
+        .next-steps h2 {
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .next-steps ol {
+            margin-left: 20px;
+        }
+
+        .next-steps li {
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .contact-box {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .contact-box h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .contact-box a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-box a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 968px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 32px 24px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .best-practices {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <a href="https://www.connexion.agency">
+                <img src="https://cdn.prod.website-files.com/65ae65ecca4e4a4adef1aee3/65b0df9f5d1a48463f8fe4f2_Groupe%20Connexion..png" alt="Connexion" class="logo">
+            </a>
+            <nav class="header-nav">
+                <a href="https://www.connexion.agency">Site principal</a>
+                <a href="/">Documentation</a>
+            </nav>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <h3>Introduction</h3>
+            <a href="/">Introduction à Connexion</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Pour commencer</h3>
+            <a href="/getting-started/onboarding.html">Donner accès aux plateformes</a>
+            <a href="/getting-started/first-campaign.html">Votre première campagne</a>
+            <a href="/getting-started/faq.html">FAQ</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Accès plateformes</h3>
+            <a href="/platforms/meta-ads.html" class="active">Meta ads</a>
+            <a href="/platforms/google-ads.html">Google ads</a>
+            <a href="/platforms/analytics.html">Analytics</a>
+            <a href="/platforms/tiktok-ads.html">TikTok ads</a>
+            <a href="/platforms/linkedin-ads.html">LinkedIn ads</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero">
+            <h1>Meta business manager : donner accès à Connexion</h1>
+            <p class="hero-subtitle">Configuration sécurisée en 5 minutes pour gérer vos campagnes Facebook et Instagram</p>
+            <div class="hero-meta">
+                <span>⏱ 5 minutes</span>
+                <span>📱 Meta business manager</span>
+                <span>✅ Sécurisé</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Ce que vous allez faire</h2>
+            <p>Vous allez ajouter l'agence Connexion comme partenaire dans votre Meta business manager. Cela nous permet de gérer vos campagnes publicitaires Facebook et Instagram tout en gardant le contrôle total de vos comptes.</p>
+            
+            <div class="callout callout-info">
+                <p class="callout-title">Important</p>
+                <p>Vous restez propriétaire de tous vos comptes. Connexion sera ajouté comme partenaire avec les permissions que vous choisissez. Vous pouvez révoquer cet accès à tout moment.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Prérequis</h2>
+            <p>Avant de commencer, assurez-vous d'avoir :</p>
+            <ul>
+                <li>Un compte Meta business manager actif</li>
+                <li>Le rôle administrateur du business manager</li>
+                <li>Notre business ID : <code class="code-block">123456789012345</code></li>
+            </ul>
+        </section>
+
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Accéder aux paramètres partenaires</h2>
+            </div>
+            
+            <ol>
+                <li>Connectez-vous à <strong>business.facebook.com</strong></li>
+                <li>Cliquez sur l'icône <strong>Paramètres</strong> en haut à gauche</li>
+                <li>Dans le menu de gauche, cherchez la section <strong>Utilisateurs</strong></li>
+                <li>Sélectionnez <strong>Partenaires</strong></li>
+            </ol>
+
+            <div class="callout callout-success">
+                <p class="callout-title">Astuce</p>
+                <p>Assurez-vous de sélectionner "Partenaires" et non "Utilisateurs". Les partenaires sont conçus pour les agences externes et n'utilisent pas vos licences d'utilisateur.</p>
+            </div>
+        </div>
+
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Ajouter Connexion comme partenaire</h2>
+            </div>
+            
+            <ol>
+                <li>Cliquez sur le bouton <strong>Ajouter</strong> (bleu)</li>
+                <li>Entrez notre business ID : <code class="code-block">123456789012345</code></li>
+                <li>Cliquez sur <strong>Suivant</strong></li>
+            </ol>
+
+            <div class="callout callout-warning">
+                <p class="callout-title">Attention</p>
+                <p>Vérifiez bien que le nom "Connexion" apparaît après avoir saisi le business ID. Si un autre nom s'affiche, contactez-nous.</p>
+            </div>
+        </div>
+
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Définir les permissions</h2>
+            </div>
+            
+            <p>Vous devez maintenant sélectionner les actifs (comptes publicitaires, pages, pixels) auxquels Connexion aura accès, ainsi que le niveau de permission.</p>
+
+            <h3>Permissions recommandées</h3>
+            
+            <table class="permissions-table">
+                <thead>
+                    <tr>
+                        <th>Actif</th>
+                        <th>Permission</th>
+                        <th>Ce que cela permet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Comptes publicitaires</td>
+                        <td>Gérer les campagnes</td>
+                        <td>Créer, modifier, analyser vos publicités</td>
+                    </tr>
+                    <tr>
+                        <td>Pages Facebook</td>
+                        <td>Gérer les publicités</td>
+                        <td>Créer des publicités au nom de votre page</td>
+                    </tr>
+                    <tr>
+                        <td>Pixels</td>
+                        <td>Consulter</td>
+                        <td>Analyser les conversions</td>
+                    </tr>
+                    <tr>
+                        <td>Catalogues</td>
+                        <td>Gérer</td>
+                        <td>Créer des publicités produits (e-commerce)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout callout-info">
+                <p class="callout-title">Notre recommandation</p>
+                <p>Pour une gestion optimale, nous recommandons l'accès "Gérer les campagnes" pour les comptes publicitaires. Cela ne nous donne pas accès à votre facturation ni à la suppression du compte.</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>Vérifier que tout fonctionne</h2>
+            <p>Checklist de validation :</p>
+            
+            <div class="checklist">
+                <div class="checklist-item">"Connexion" apparaît dans la liste des partenaires</div>
+                <div class="checklist-item">Le statut est "Actif"</div>
+                <div class="checklist-item">Les actifs sélectionnés sont corrects</div>
+                <div class="checklist-item">Les permissions correspondent à vos besoins</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>FAQ & dépannage</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">Quelle est la différence entre partenaire et utilisateur ?</div>
+                <div class="faq-answer">
+                    Les partenaires sont des comptes d'entreprise externes (comme Connexion) qui gèrent vos campagnes. Les utilisateurs sont des personnes individuelles de votre équipe. Utiliser le système de partenaires permet de ne pas consommer vos licences d'utilisateur et facilite la gestion des accès pour les agences.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Connexion aura-t-il accès à mes informations de paiement ?</div>
+                <div class="faq-answer">
+                    Non. Le rôle de partenaire avec permission "Gérer les campagnes" ne donne aucun accès à vos informations de facturation, moyens de paiement ou paramètres de facturation. Vous êtes le seul à pouvoir consulter et modifier ces informations sensibles.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Comment révoquer l'accès de Connexion ?</div>
+                <div class="faq-answer">
+                    Retournez dans Paramètres > Utilisateurs > Partenaires, trouvez Connexion dans la liste, cliquez sur les trois points à droite puis sélectionnez "Supprimer le partenaire". L'accès sera révoqué immédiatement.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Le pixel doit-il être partagé ?</div>
+                <div class="faq-answer">
+                    Oui, pour que nous puissions analyser les performances de vos campagnes et optimiser les conversions, nous avons besoin d'un accès en consultation à votre pixel Meta. Cela nous permet de voir les événements trackés sans pouvoir modifier le pixel lui-même.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Je ne trouve pas le business ID de Connexion</div>
+                <div class="faq-answer">
+                    Le business ID est : <strong>123456789012345</strong>. Si vous avez un doute, contactez votre interlocuteur chez Connexion qui vous confirmera ce numéro. Ne jamais saisir un business ID communiqué par email non vérifié.
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Bonnes pratiques de sécurité</h2>
+            
+            <div class="best-practices">
+                <div class="practice-box do-box">
+                    <h3>✅ À faire</h3>
+                    <ul>
+                        <li>Utiliser le système de partenaires officiel de Meta</li>
+                        <li>Activer l'authentification à deux facteurs sur votre compte</li>
+                        <li>Vérifier régulièrement la liste des partenaires actifs</li>
+                        <li>Donner uniquement les permissions nécessaires</li>
+                    </ul>
+                </div>
+
+                <div class="practice-box dont-box">
+                    <h3>❌ À ne jamais faire</h3>
+                    <ul>
+                        <li>Partager votre mot de passe Facebook</li>
+                        <li>Ajouter l'agence comme utilisateur de votre compte personnel</li>
+                        <li>Ignorer les notifications de sécurité de Meta</li>
+                        <li>Donner un accès admin sans raison spécifique</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="next-steps">
+            <h2>Prochaines étapes</h2>
+            <p>Une fois l'accès accordé :</p>
+            <ol>
+                <li>Nous recevrons une notification et accepterons l'invitation</li>
+                <li>Nous analyserons vos comptes existants</li>
+                <li>Nous préparerons votre stratégie de campagnes</li>
+                <li>Lancement de vos premières campagnes optimisées</li>
+            </ol>
+        </div>
+
+        <div class="contact-box">
+            <h3>Besoin d'aide ?</h3>
+            <p>Email : <a href="mailto:hello@connexion.agency">hello@connexion.agency</a></p>
+        </div>
+    </main>
+
+</body>
+</html>

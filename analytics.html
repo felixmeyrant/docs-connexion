@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google analytics 4 : donner accès à Connexion | Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6F44;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --border: #e5e7eb;
+            --bg-white: #ffffff;
+            --bg-light: #f9fafb;
+            --sidebar-width: 280px;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Red Hat Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-white);
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .header-content {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 32px;
+            cursor: pointer;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--bg-white);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 24px 0;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+            padding: 0 24px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .sidebar-section a {
+            display: block;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-section a:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .sidebar-section a.active {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: 60px;
+            padding: 48px;
+            max-width: 900px;
+        }
+
+        .hero {
+            margin-bottom: 48px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section h2 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            margin-top: 32px;
+            color: var(--text-dark);
+        }
+
+        .section p {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .section ul, .section ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .section li {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .callout {
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+            border-left: 4px solid;
+        }
+
+        .callout p {
+            margin: 0;
+        }
+
+        .callout-info {
+            background: #eff6ff;
+            border-color: var(--info);
+        }
+
+        .callout-info p {
+            color: #1e3a8a;
+        }
+
+        .callout-warning {
+            background: #fffbeb;
+            border-color: var(--warning);
+        }
+
+        .callout-warning p {
+            color: #92400e;
+        }
+
+        .callout-success {
+            background: #f0fdf4;
+            border-color: var(--success);
+        }
+
+        .callout-success p {
+            color: #14532d;
+        }
+
+        .callout-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .step-container {
+            margin: 32px 0;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .checklist {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 24px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .checklist-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .checklist-item::before {
+            content: "✅";
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .faq-item {
+            margin-bottom: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .faq-answer {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .best-practices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 24px 0;
+        }
+
+        .practice-box {
+            padding: 24px;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+
+        .practice-box h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            margin-top: 0;
+        }
+
+        .practice-box ul {
+            margin: 0;
+        }
+
+        .practice-box li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .do-box {
+            background: #f0fdf4;
+            border-color: var(--success);
+        }
+
+        .do-box h3 {
+            color: var(--success);
+        }
+
+        .do-box li {
+            color: #14532d;
+        }
+
+        .dont-box {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        .dont-box h3 {
+            color: var(--danger);
+        }
+
+        .dont-box li {
+            color: #7f1d1d;
+        }
+
+        .next-steps {
+            background: linear-gradient(135deg, var(--primary), #E85A30);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 48px;
+        }
+
+        .next-steps h2 {
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .next-steps ol {
+            margin-left: 20px;
+        }
+
+        .next-steps li {
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .contact-box {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .contact-box h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .contact-box a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-box a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 968px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 32px 24px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .best-practices {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <a href="https://www.connexion.agency">
+                <img src="https://cdn.prod.website-files.com/65ae65ecca4e4a4adef1aee3/65b0df9f5d1a48463f8fe4f2_Groupe%20Connexion..png" alt="Connexion" class="logo">
+            </a>
+            <nav class="header-nav">
+                <a href="https://www.connexion.agency">Site principal</a>
+                <a href="/">Documentation</a>
+            </nav>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <h3>Introduction</h3>
+            <a href="/">Introduction à Connexion</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Pour commencer</h3>
+            <a href="/getting-started/onboarding.html">Donner accès aux plateformes</a>
+            <a href="/getting-started/first-campaign.html">Votre première campagne</a>
+            <a href="/getting-started/faq.html">FAQ</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Accès plateformes</h3>
+            <a href="/platforms/meta-ads.html">Meta ads</a>
+            <a href="/platforms/google-ads.html">Google ads</a>
+            <a href="/platforms/analytics.html" class="active">Analytics</a>
+            <a href="/platforms/google-tag-manager.html">Google tag manager</a>
+            <a href="/platforms/tiktok-ads.html">TikTok ads</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero">
+            <h1>Google analytics 4 : donner accès à Connexion</h1>
+            <p class="hero-subtitle">Configuration tracking et conversions en 3 minutes pour mesurer vos performances</p>
+            <div class="hero-meta">
+                <span>⏱ 3 minutes</span>
+                <span>📊 Google analytics 4</span>
+                <span>✅ Sécurisé</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Ce que vous allez faire</h2>
+            <p>Vous allez ajouter l'agence Connexion à votre propriété Google analytics 4 avec le rôle d'éditeur. Cela nous permet d'analyser vos données de trafic, configurer les conversions et créer des rapports personnalisés pour optimiser vos campagnes publicitaires.</p>
+            
+            <div class="callout callout-info">
+                <p class="callout-title">Important</p>
+                <p>Vous gardez la propriété complète de vos données analytics. Connexion aura accès en consultation et édition pour configurer le tracking, mais ne peut pas supprimer la propriété ou modifier les paramètres de facturation.</p>
+            </div>
+
+            <p>L'accès à Google analytics 4 est essentiel pour mesurer l'efficacité de vos campagnes. Sans cet accès, nous ne pourrions pas analyser le comportement des visiteurs, optimiser les conversions ni calculer le ROI réel de vos investissements publicitaires.</p>
+        </section>
+
+        <section class="section">
+            <h2>Prérequis</h2>
+            <ul>
+                <li>Avoir une propriété Google analytics 4 configurée</li>
+                <li>Être administrateur de cette propriété</li>
+                <li>Notre adresse email : <code class="code-block">analytics@connexion.agency</code></li>
+            </ul>
+
+            <div class="callout callout-warning">
+                <p class="callout-title">Vous utilisez encore Universal analytics ?</p>
+                <p>Universal analytics (GA3) a cessé de collecter des données en juillet 2023. Si vous n'avez pas encore migré vers GA4, contactez-nous : nous vous accompagnerons dans la migration complète avant de configurer les accès.</p>
+            </div>
+        </section>
+
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Accéder à l'administration analytics</h2>
+            </div>
+            
+            <ol>
+                <li>Connectez-vous à votre compte Google analytics : <strong>analytics.google.com</strong></li>
+                <li>En bas à gauche, cliquez sur l'icône <strong>Administration</strong> (roue dentée)</li>
+                <li>Dans la colonne de gauche, sélectionnez la <strong>propriété</strong> pour laquelle vous voulez donner accès</li>
+            </ol>
+
+            <div class="callout callout-success">
+                <p class="callout-title">Astuce</p>
+                <p>Si vous avez plusieurs propriétés analytics (site web, application mobile, etc.), assurez-vous de sélectionner la bonne propriété avant de passer à l'étape suivante. Vous pourrez répéter la procédure pour chaque propriété si nécessaire.</p>
+            </div>
+        </div>
+
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Ajouter un utilisateur à la propriété</h2>
+            </div>
+            
+            <ol>
+                <li>Dans la section <strong>Propriété</strong>, cliquez sur <strong>Gestion des accès à la propriété</strong></li>
+                <li>En haut à droite, cliquez sur le bouton <strong>+</strong> (plus bleu)</li>
+                <li>Sélectionnez <strong>Ajouter des utilisateurs</strong></li>
+                <li>Dans le champ email, entrez : <code class="code-block">analytics@connexion.agency</code></li>
+            </ol>
+
+            <p>Une fenêtre de configuration des rôles s'ouvre. Passez à l'étape suivante pour définir les permissions.</p>
+        </div>
+
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Définir les rôles et permissions</h2>
+            </div>
+            
+            <p>Google analytics 4 propose 4 rôles avec des niveaux de permission différents :</p>
+
+            <h3>Rôles disponibles</h3>
+            <ul>
+                <li><strong>Administrateur</strong> : Tous les droits, y compris gestion utilisateurs et suppression de la propriété</li>
+                <li><strong>Éditeur</strong> : Peut modifier la configuration, créer/modifier audiences et conversions</li>
+                <li><strong>Analyste</strong> : Consultation + création rapports personnalisés (pas de modification config)</li>
+                <li><strong>Lecteur</strong> : Consultation uniquement des rapports</li>
+            </ul>
+
+            <h3>Notre recommandation : rôle éditeur</h3>
+            <ol>
+                <li>Cochez la case <strong>Éditeur</strong></li>
+                <li>Laissez cochée l'option <strong>Informer ce nouvel utilisateur par email</strong> (nous recevrons une confirmation)</li>
+                <li>Cliquez sur <strong>Ajouter</strong> en haut à droite</li>
+            </ol>
+
+            <div class="callout callout-info">
+                <p class="callout-title">Pourquoi le rôle éditeur ?</p>
+                <p>Le rôle éditeur nous permet de configurer le tracking des conversions, créer des audiences pour le retargeting, paramétrer les événements personnalisés et analyser les données. C'est le niveau minimum nécessaire pour optimiser efficacement vos campagnes. Nous n'avons pas besoin des droits administrateur qui permettent de supprimer la propriété ou gérer la facturation.</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>Vérifier que tout fonctionne</h2>
+            <p>Checklist de validation :</p>
+            
+            <div class="checklist">
+                <div class="checklist-item">L'email analytics@connexion.agency apparaît dans la liste des utilisateurs</div>
+                <div class="checklist-item">Le rôle affiché est "Éditeur"</div>
+                <div class="checklist-item">Vous avez reçu une confirmation que l'utilisateur a été ajouté</div>
+                <div class="checklist-item">Nous avons confirmé la réception de l'invitation par email</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Configuration des conversions</h2>
+            <p>Une fois l'accès accordé, nous configurerons les conversions essentielles pour mesurer vos résultats. Voici les événements que nous trackons typiquement :</p>
+
+            <h3>Pour l'e-commerce</h3>
+            <ul>
+                <li><strong>purchase</strong> : Achats finalisés (revenu, nombre de transactions)</li>
+                <li><strong>add_to_cart</strong> : Ajouts au panier (intention d'achat)</li>
+                <li><strong>begin_checkout</strong> : Démarrage du tunnel d'achat</li>
+                <li><strong>view_item</strong> : Consultation produit (intérêt)</li>
+                <li><strong>add_payment_info</strong> : Ajout moyen de paiement (étape avancée)</li>
+            </ul>
+
+            <h3>Pour la génération de leads</h3>
+            <ul>
+                <li><strong>generate_lead</strong> : Formulaire soumis (lead collecté)</li>
+                <li><strong>contact</strong> : Clic bouton contact ou appel téléphonique</li>
+                <li><strong>download</strong> : Téléchargement brochure ou document</li>
+                <li><strong>book_appointment</strong> : Prise de rendez-vous</li>
+            </ul>
+
+            <div class="callout callout-success">
+                <p class="callout-title">Tracking avancé</p>
+                <p>Si vous avez souscrit à notre service Capsule (server-side tracking), nous configurerons également l'API de mesure côté serveur pour améliorer la précision du tracking post-iOS 14 et contourner les bloqueurs de publicité.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>FAQ & dépannage</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">Quelle est la différence entre compte, propriété et vue ?</div>
+                <div class="faq-answer">
+                    Dans GA4, la hiérarchie est simplifiée : un <strong>compte</strong> peut contenir plusieurs <strong>propriétés</strong> (chaque site = 1 propriété). Les vues n'existent plus dans GA4 (c'était le concept de Universal analytics). Donnez-nous accès au niveau de la propriété pour que nous puissions analyser toutes les données du site concerné.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Connexion peut-il voir mes données sensibles ?</div>
+                <div class="faq-answer">
+                    Nous voyons les données agrégées de trafic (pages vues, sources, conversions) mais pas d'informations personnelles identifiables des visiteurs. Google analytics anonymise automatiquement les adresses IP et ne collecte pas de données nominatives sans votre configuration explicite de collecte de données utilisateur.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Comment révoquer l'accès de Connexion ?</div>
+                <div class="faq-answer">
+                    Retournez dans Administration > Gestion des accès à la propriété. Trouvez analytics@connexion.agency dans la liste, cliquez sur les trois points à droite puis sélectionnez "Supprimer l'accès". L'accès sera révoqué immédiatement.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Dois-je aussi donner accès au compte Google ads ?</div>
+                <div class="faq-answer">
+                    Oui, l'accès Google ads et l'accès analytics sont complémentaires mais séparés. L'accès analytics nous permet d'analyser le comportement des visiteurs. L'accès Google ads nous permet de gérer les campagnes. Les deux sont nécessaires pour une gestion optimale. Consultez notre guide Google ads pour lier ce compte également.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Pourquoi mes conversions ne remontent-elles pas dans Google ads ?</div>
+                <div class="faq-answer">
+                    Pour que les conversions GA4 remontent dans Google ads, il faut : (1) lier les deux comptes entre eux, (2) activer le partage des conversions GA4 vers Google ads, (3) marquer les événements comme conversions principales dans GA4. Nous nous occupons de cette configuration complète une fois les deux accès accordés.
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Bonnes pratiques de sécurité</h2>
+            
+            <div class="best-practices">
+                <div class="practice-box do-box">
+                    <h3>✅ À faire</h3>
+                    <ul>
+                        <li>Donner le rôle éditeur (suffisant pour nos besoins)</li>
+                        <li>Vérifier régulièrement la liste des utilisateurs ayant accès</li>
+                        <li>Activer la validation en deux étapes sur votre compte Google</li>
+                        <li>Documenter qui a accès à quoi dans votre organisation</li>
+                    </ul>
+                </div>
+
+                <div class="practice-box dont-box">
+                    <h3>❌ À ne jamais faire</h3>
+                    <ul>
+                        <li>Partager votre mot de passe Google analytics</li>
+                        <li>Donner le rôle administrateur sans raison valable</li>
+                        <li>Ignorer les notifications d'ajout d'utilisateur</li>
+                        <li>Laisser des utilisateurs inactifs avec accès permanent</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="next-steps">
+            <h2>Prochaines étapes</h2>
+            <p>Une fois l'accès accordé :</p>
+            <ol>
+                <li>Nous analyserons votre configuration actuelle de tracking</li>
+                <li>Nous configurerons ou optimiserons vos conversions principales</li>
+                <li>Nous créerons les audiences pour le retargeting publicitaire</li>
+                <li>Nous mettrons en place des rapports personnalisés de suivi</li>
+                <li>Nous lierons GA4 avec vos comptes publicitaires pour l'import des conversions</li>
+            </ol>
+        </div>
+
+        <div class="contact-box">
+            <h3>Besoin d'aide ?</h3>
+            <p>Email : <a href="mailto:hello@connexion.agency">hello@connexion.agency</a></p>
+        </div>
+    </main>
+
+</body>
+</html>
